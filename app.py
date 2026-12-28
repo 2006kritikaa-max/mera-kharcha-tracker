@@ -12,6 +12,7 @@ emoji = {"Food": "🍔", "Groceries": "🛒", "Shopping": "🛍️", "Travel": "
          "Recharge": "📱", "Household Essentials": "🏠", "Study": "📚",
          "Health": "💊", "Other": "✨", "No Expense": "😎"}
 today = datetime.date.today()
+displayed_indices = []
 
 BG = "#F3EFFF"
 CARD = "white"
@@ -32,7 +33,7 @@ def summary_data():
                 (df["Date"].dt.month == today.month)]
         total = int(df[df["Category"] != "No Expense"]["Amount"].sum())
 
-    if not os.path.exists("budget.txt"):
+    if not os.path.exists("budget.txt") or not os.path.exists("saving.txt"):
         return total, "-", "-", "-"
 
     with open("budget.txt") as f:
@@ -53,7 +54,9 @@ def refresh():
 
     df = load_df()
     listbox.delete(0, tk.END)
-    for i, (_, row) in enumerate(df.tail(10).iloc[::-1].iterrows()):
+    displayed_indices.clear()
+    for i, (idx, row) in enumerate(df.tail(10).iloc[::-1].iterrows()):
+        displayed_indices.append(idx)
         date = pd.to_datetime(row["Date"]).date()
         note = "" if pd.isna(row["Note"]) else row["Note"]
         icon = emoji.get(row["Category"], "✨")
@@ -92,6 +95,19 @@ def add_expense():
     note_entry.delete(0, tk.END)
     refresh()
     messagebox.showinfo("Ho gaya 🎉", f"{emoji[category]} {category} Rs {amount} add ho gaya")
+
+def delete_expense():
+    selected = listbox.curselection()
+    if not selected:
+        messagebox.showerror("Galti 😅", "Pehle list se ek entry select karo")
+        return
+    if not messagebox.askyesno("Pakka? 🗑️", "Ye entry delete kar dun?"):
+        return
+    df = load_df()
+    df = df.drop(displayed_indices[selected[0]]).reset_index(drop=True)
+    df.to_excel(file, index=False)
+    refresh()
+    messagebox.showinfo("Ho gaya 🗑️", "Entry delete ho gayi")
 
 def set_budget():
     jawab_b = budget_entry.get().strip()
@@ -152,7 +168,7 @@ def entry(parent, width=22):
 
 window = tk.Tk()
 window.title("💸 Mera Kharcha Tracker")
-window.geometry("760x800")
+window.geometry("760x860")
 window.configure(bg=BG)
 
 tk.Label(window, text="💸 Mera Kharcha Tracker 🧾", bg=BG, fg=PURPLE,
@@ -160,7 +176,6 @@ tk.Label(window, text="💸 Mera Kharcha Tracker 🧾", bg=BG, fg=PURPLE,
 tk.Label(window, text=f"📅 {today.strftime('%B %Y')}  •  paisa sambhal ke, bhai 😎",
          bg=BG, fg="#6B7280", font=(FONT, 11)).pack(pady=(0, 8))
 
-# Upar wale 4 dabbe
 stats = tk.Frame(window, bg=BG)
 stats.pack(fill="x", padx=25, pady=5)
 boxes = [("💰 Total Kharcha", "#FEE2E2", "#DC2626"),
@@ -179,7 +194,6 @@ for title, bg_color, fg_color in boxes:
     value_labels.append(value)
 total_label, limit_label, bache_label, roz_label = value_labels
 
-# Kharcha add karne wala card
 add_card = card(window)
 label(add_card, "➕ Naya Kharcha Likho", 14, True).pack(anchor="w", pady=(0, 10))
 
@@ -212,7 +226,6 @@ button(btn_row, "➕ Kharcha Add Karo", add_expense, PURPLE).pack(
 button(btn_row, "📊 Graph Dekho", show_graph, "#F59E0B").pack(
     side="left", expand=True, fill="x", padx=(6, 0))
 
-# Budget wala card
 budget_card = card(window)
 label(budget_card, "🎯 Budget Set Karo  (mahine me ek baar)", 14, True).pack(
     anchor="w", pady=(0, 10))
@@ -228,12 +241,13 @@ saving_entry.pack(side="left", padx=(5, 15))
 button(budget_row, "✅ Set Karo", set_budget, "#10B981").pack(
     side="left", expand=True, fill="x")
 
-# List wala card
 list_card = card(window)
 label(list_card, "🧾 Aakhri 10 Entry", 14, True).pack(anchor="w", pady=(0, 8))
 listbox = tk.Listbox(list_card, width=72, height=10, font=(FONT, 11),
                      relief="flat", highlightthickness=0, activestyle="none")
 listbox.pack(fill="x")
+button(list_card, "🗑️ Select Ki Hui Entry Delete Karo", delete_expense, "#EF4444").pack(
+    fill="x", pady=(8, 0))
 
 refresh()
 window.mainloop()

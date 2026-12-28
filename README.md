@@ -1,54 +1,54 @@
-# 💸 Mera Kharcha Tracker
+# 💸 Mera Kharcha Tracker (My Expense Tracker)
 
-Roz ka kharcha likhne aur Excel me save karne wali Python app.
-Monthly budget set karo, saving alag rakho, aur app bata degi is mahine kitna bacha hai aur roz kitna kharch kar sakte ho.
+A Python desktop app to record daily expenses and save them to Excel.
+Set a monthly budget, keep your savings aside, and the app tells you how much is left this month and how much you can spend per day.
 
 <img width="2880" height="1620" alt="image" src="https://github.com/user-attachments/assets/46f59e74-32af-4b89-b3ed-bfdebb9f9785" />
 <img width="2880" height="1620" alt="image" src="https://github.com/user-attachments/assets/8a3fe0c5-3c0d-4cf8-a974-369767ac0a89" />
 
 ## ✨ Features
 
-- ➕ Kharcha add karna, category aur note ke saath
-- 🗑️ Galat entry select karke delete karna
-- 😎 "No Expense" wale din bhi mark karna
-- 🎯 Monthly budget aur saving set karna
-- 💰 Total kharcha, limit, bache hue paise aur roz ka budget ek saath dekhna
-- 📊 Category-wise bar chart dekhna
-- 🧾 Aakhri 10 entry ki list
-- 📁 Saara data Excel file `kharcha.xlsx` me save hona
+- ➕ Add expenses with a category and note
+- 🗑️ Select and delete a wrong entry
+- 😎 Mark "No Expense" days
+- 🎯 Set a monthly budget and savings goal
+- 💰 See total spent, limit, money left, and daily budget at a glance
+- 📊 View a category-wise bar chart
+- 🧾 See your last 10 entries
+- 📁 All data is saved to an Excel file, `kharcha.xlsx`
 
-## 🛠️ Banaya kis se hai
+## 🛠️ Built With
 
 - Python
-- Tkinter (app ki window ke liye)
-- Pandas + OpenPyXL (Excel padhne-likhne ke liye)
-- Matplotlib (graph ke liye)
+- Tkinter (for the app window)
+- Pandas + OpenPyXL (for reading and writing Excel)
+- Matplotlib (for the graph)
 
-## ▶️ Kaise chalaye
+## ▶️ How to Run
 
-1. Python install karo
-2. Is repo ko download karo (Code → Download ZIP)
-3. Folder me ye command chalao:
+1. Install Python
+2. Download this repo (Code → Download ZIP)
+3. Run this command in the folder:
 
 ```
 pip install -r requirements.txt
 ```
 
-4. Phir app chalao:
+4. Then run the app:
 
 ```
 python app.py
 ```
 
-Windows par `chalao.bat` par double click karne se bhi app khul jayegi.
+On Windows, you can also double-click `chalao.bat` to open the app.
 
 ## 🔒 Privacy
 
-Tumhara kharcha aur budget tumhare computer par hi rehta hai.
-`kharcha.xlsx`, `budget.txt` aur `saving.txt` ko `.gitignore` me dala hai, taaki ye galti se GitHub par upload na ho jayein.
+Your expenses and budget stay on your own computer.
+`kharcha.xlsx`, `budget.txt`, and `saving.txt` are listed in `.gitignore`, so they are never uploaded to GitHub by mistake.
 
-## 🚀 Aage kya add karna hai
+## 🚀 Future Improvements
 
-- [ ] Purane mahine ka kharcha dekhna
-- [ ] Entry edit karna
-- [ ] Mahina khatam hone par report
+- [ ] View expenses from previous months
+- [ ] Edit an existing entry
+- [ ] Monthly summary report

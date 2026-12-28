@@ -171,12 +171,33 @@ window.title("💸 Mera Kharcha Tracker")
 window.geometry("760x860")
 window.configure(bg=BG)
 
-tk.Label(window, text="💸 Mera Kharcha Tracker 🧾", bg=BG, fg=PURPLE,
+# ===== SCROLLBAR START =====
+canvas = tk.Canvas(window, bg=BG, highlightthickness=0)
+scrollbar = ttk.Scrollbar(window, orient="vertical", command=canvas.yview)
+canvas.configure(yscrollcommand=scrollbar.set)
+scrollbar.pack(side="right", fill="y")
+canvas.pack(side="left", fill="both", expand=True)
+
+main = tk.Frame(canvas, bg=BG)
+main_id = canvas.create_window((0, 0), window=main, anchor="nw")
+
+main.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+canvas.bind("<Configure>", lambda e: canvas.itemconfig(main_id, width=e.width))
+
+def on_mousewheel(event):
+    if event.widget.winfo_class() == "Listbox":
+        return
+    canvas.yview_scroll(int(-event.delta / 120), "units")
+
+window.bind_all("<MouseWheel>", on_mousewheel)
+# ===== SCROLLBAR END =====
+
+tk.Label(main, text="💸 Mera Kharcha Tracker 🧾", bg=BG, fg=PURPLE,
          font=(FONT, 24, "bold")).pack(pady=(18, 2))
-tk.Label(window, text=f"📅 {today.strftime('%B %Y')}  •  paisa sambhal ke, bhai 😎",
+tk.Label(main, text=f"📅 {today.strftime('%B %Y')}  •  paisa sambhal ke, bhai 😎",
          bg=BG, fg="#6B7280", font=(FONT, 11)).pack(pady=(0, 8))
 
-stats = tk.Frame(window, bg=BG)
+stats = tk.Frame(main, bg=BG)
 stats.pack(fill="x", padx=25, pady=5)
 boxes = [("💰 Total Kharcha", "#FEE2E2", "#DC2626"),
          ("🎯 Limit", "#DBEAFE", "#2563EB"),
@@ -194,7 +215,7 @@ for title, bg_color, fg_color in boxes:
     value_labels.append(value)
 total_label, limit_label, bache_label, roz_label = value_labels
 
-add_card = card(window)
+add_card = card(main)
 label(add_card, "➕ Naya Kharcha Likho", 14, True).pack(anchor="w", pady=(0, 10))
 
 form = tk.Frame(add_card, bg=CARD)
@@ -226,7 +247,7 @@ button(btn_row, "➕ Kharcha Add Karo", add_expense, PURPLE).pack(
 button(btn_row, "📊 Graph Dekho", show_graph, "#F59E0B").pack(
     side="left", expand=True, fill="x", padx=(6, 0))
 
-budget_card = card(window)
+budget_card = card(main)
 label(budget_card, "🎯 Budget Set Karo  (mahine me ek baar)", 14, True).pack(
     anchor="w", pady=(0, 10))
 
@@ -241,7 +262,7 @@ saving_entry.pack(side="left", padx=(5, 15))
 button(budget_row, "✅ Set Karo", set_budget, "#10B981").pack(
     side="left", expand=True, fill="x")
 
-list_card = card(window)
+list_card = card(main)
 label(list_card, "🧾 Aakhri 10 Entry", 14, True).pack(anchor="w", pady=(0, 8))
 listbox = tk.Listbox(list_card, width=72, height=10, font=(FONT, 11),
                      relief="flat", highlightthickness=0, activestyle="none")
